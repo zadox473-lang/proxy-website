@@ -1536,3 +1536,24 @@ button {
         padding: 65px 18px;
     }
 }
+/* =================================
+   DIGITAL PRODUCTS PAGE
+================================= */
+
+.products-page .service-hero {
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 35, 35, .17), transparent 65%);
+}
+
+.products-page .platform-card {
+    min-height: 180px;
+}
+
+.products-page .platform-card:hover {
+    box-shadow: 0 12px 35px rgba(255, 35, 35, .08);
+}
+
+.products-page .service-cta {
+    background:
+        radial-gradient(ellipse at center, rgba(255, 35, 35, .13), transparent 70%);
+}
