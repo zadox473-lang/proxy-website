@@ -692,3 +692,133 @@ button {
         transition-duration: 0.01ms !important;
     }
 }
+/* ==============================
+   PROXY NAVBAR
+============================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(8, 8, 8, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.navbar {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    color: #fff;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #ff3030;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #aaa;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #fff;
+}
+
+.nav-links .nav-contact {
+    color: #fff;
+    padding: 12px 19px;
+    border: 1px solid rgba(255, 48, 48, 0.5);
+    border-radius: 8px;
+    background: rgba(255, 48, 48, 0.08);
+}
+
+.nav-links .nav-contact:hover {
+    background: #ff3030;
+    border-color: #ff3030;
+}
+
+.nav-contact span {
+    margin-left: 5px;
+}
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    margin: 5px 0;
+    background: #fff;
+    border-radius: 5px;
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 850px) {
+    .navbar {
+        min-height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 22px 22px;
+        background: #0b0b0b;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 15px 5px;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-links .nav-contact {
+        margin-top: 12px;
+        text-align: center;
+    }
+}
