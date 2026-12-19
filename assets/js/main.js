@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         });
 
+        // Close menu after clicking a navigation link
         navLinks.querySelectorAll("a").forEach((link) => {
             link.addEventListener("click", () => {
                 navLinks.classList.remove("open");
@@ -22,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
+        // Close menu when clicking outside
         document.addEventListener("click", (event) => {
             if (
                 !menuToggle.contains(event.target) &&
@@ -34,16 +36,23 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Smooth scrolling
+    // Smooth scrolling for internal section links
     document.querySelectorAll('a[href*="#"]').forEach((link) => {
         link.addEventListener("click", (event) => {
             const url = new URL(link.href, window.location.href);
 
-            if (url.pathname === window.location.pathname && url.hash) {
+            if (
+                url.pathname === window.location.pathname &&
+                url.hash
+            ) {
                 const target = document.querySelector(url.hash);
+
                 if (target) {
                     event.preventDefault();
-                    target.scrollIntoView({ behavior: "smooth", block: "start" });
+                    target.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
                 }
             }
         });
@@ -56,6 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 (() => {
     const hero = document.querySelector('.hero');
+
     if (!hero || hero.querySelector('.proxy-particles')) return;
 
     const container = document.createElement('div');
@@ -63,18 +73,19 @@ document.addEventListener("DOMContentLoaded", () => {
     container.setAttribute('aria-hidden', 'true');
     hero.prepend(container);
 
-    const particleCount = window.innerWidth < 600 ? 18 : 42;
+    const particleCount = window.innerWidth < 600 ? 18 : 38;
 
     for (let i = 0; i < particleCount; i++) {
         const particle = document.createElement('span');
+
         particle.className = 'proxy-ember';
 
-        const size = Math.random() * 3 + 1.2;
+        const size = Math.random() * 3 + 1;
         const duration = Math.random() * 9 + 7;
         const delay = Math.random() * -15;
 
         particle.style.left = Math.random() * 100 + '%';
-        particle.style.bottom = Math.random() * 80 + '%';
+        particle.style.bottom = Math.random() * 100 + '%';
         particle.style.width = size + 'px';
         particle.style.height = size + 'px';
         particle.style.animationDuration = duration + 's';
