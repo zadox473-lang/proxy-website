@@ -5,247 +5,240 @@ include __DIR__ . '/includes/header.php';
 
 <main>
 
-<!-- HERO SECTION -->
+<!-- ================= HERO ================= -->
 <section class="hero" id="home">
     <div class="hero-glow"></div>
+    <div class="hero-grid-bg"></div>
 
     <div class="hero-content">
         <span class="eyebrow">
             <span class="status-dot"></span>
-            PROFESSIONAL DIGITAL SERVICES
+            Professional · Secure · Reliable
         </span>
 
         <h1>
-            Your Trusted Hub for
-            <span class="gradient-text">Social Media</span>
-            Solutions.
+            <span class="hero-brand">PROXY</span><br>
+            Your Trusted Hub for<br>
+            <span class="gradient-text">Social Media</span> Solutions.
         </h1>
 
         <p class="hero-description">
-            Professional assistance for social media verification,
-            account recovery, content removal requests and custom
-            digital development solutions.
+            From account assistance to specialized services,
+            we focus on reliability, professionalism, and results.
         </p>
 
         <div class="hero-actions">
             <a href="https://t.me/revulet" class="btn btn-primary"
                target="_blank" rel="noopener noreferrer">
-                Contact PROXY <span>↗</span>
+                <span class="btn-icon">✈</span> Contact on Telegram
             </a>
-
             <a href="#services" class="btn btn-secondary">
-                Explore Services <span>↓</span>
+                Explore Services <span>→</span>
             </a>
         </div>
 
-        <div class="hero-trust">
-            <span>✓ Professional Assistance</span>
-            <span>✓ Platform-Specific Support</span>
-            <span>✓ Global Availability</span>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-icon">⚡</span>
+                <div>
+                    <strong>100K+</strong>
+                    <small>Transactions</small>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">🛡</span>
+                <div>
+                    <strong>Trusted</strong>
+                    <small>Worldwide</small>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">⏱</span>
+                <div>
+                    <strong>0–72h</strong>
+                    <small>Fast Service</small>
+                </div>
+            </div>
         </div>
     </div>
 
+    <!-- Hero Visual — Orbiting Icons + Shield -->
     <div class="hero-visual">
         <div class="visual-orbit orbit-one"></div>
         <div class="visual-orbit orbit-two"></div>
+        <div class="visual-orbit orbit-three"></div>
 
-        <div class="visual-card">
-            <div class="visual-icon">P</div>
-            <span class="visual-label">DIGITAL SOLUTIONS</span>
-            <h2>PROXY</h2>
-            <p>Professional. Reliable. Digital.</p>
+        <div class="orbit-icons">
+            <span class="orbit-icon oi-1" title="Instagram">📷</span>
+            <span class="orbit-icon oi-2" title="TikTok">♪</span>
+            <span class="orbit-icon oi-3" title="YouTube">▶</span>
+            <span class="orbit-icon oi-4" title="X">𝕏</span>
+            <span class="orbit-icon oi-5" title="Telegram">✈</span>
+            <span class="orbit-icon oi-6" title="Discord">💬</span>
+        </div>
 
-            <div class="visual-line"></div>
-
-            <div class="visual-bottom">
-                <span>GLOBAL SERVICES</span>
-                <span class="visual-live">● ACTIVE</span>
+        <div class="visual-core">
+            <div class="core-shield">
+                <div class="shield-inner">
+                    <span class="shield-icon">🛡</span>
+                    <span class="shield-alert">!</span>
+                </div>
             </div>
+            <div class="core-glow"></div>
         </div>
     </div>
 </section>
 
 
-<!-- SERVICES SECTION -->
+<!-- ================= SERVICES ================= -->
 <section class="section services-section" id="services">
 
     <div class="section-heading">
-        <span class="eyebrow">WHAT WE OFFER</span>
-        <h2>Our Core <span class="gradient-text">Services</span></h2>
-        <p>
-            Comprehensive digital solutions designed around
-            your requirements.
-        </p>
+        <span class="eyebrow">OUR SERVICES</span>
+        <h2>Premium <span class="gradient-text">Digital Services</span></h2>
+        <p>Tailored solutions for your social media needs.</p>
     </div>
 
     <div class="service-grid">
 
         <a href="services/verification.php" class="service-card">
-            <div class="service-icon">✦</div>
-            <span class="service-number">01 / SERVICE</span>
+            <div class="service-icon-wrap">
+                <span class="service-icon">✓</span>
+            </div>
             <h3>Verification Support</h3>
-            <p>
-                Platform-specific verification assistance
-                for personal, business and creator accounts.
-            </p>
-            <span class="service-link">Explore Service ↗</span>
+            <p>Get your accounts verified across major platforms.</p>
+            <span class="service-link">Learn More →</span>
         </a>
 
         <a href="services/recovery.php" class="service-card">
-            <div class="service-icon">↻</div>
-            <span class="service-number">02 / SERVICE</span>
+            <div class="service-icon-wrap">
+                <span class="service-icon">↻</span>
+            </div>
             <h3>Account Recovery</h3>
-            <p>
-                Assistance with account access issues
-                through appropriate platform recovery processes.
-            </p>
-            <span class="service-link">Explore Service ↗</span>
+            <p>Recover your accounts quickly and securely.</p>
+            <span class="service-link">Learn More →</span>
         </a>
 
         <a href="services/removal.php" class="service-card">
-            <div class="service-icon">⌫</div>
-            <span class="service-number">03 / SERVICE</span>
+            <div class="service-icon-wrap">
+                <span class="service-icon">⌫</span>
+            </div>
             <h3>Removal Assistance</h3>
-            <p>
-                Policy-based content and review removal
-                request assistance.
-            </p>
-            <span class="service-link">Explore Service ↗</span>
+            <p>Remove unwanted content and reviews.</p>
+            <span class="service-link">Learn More →</span>
         </a>
 
         <a href="services/development.php" class="service-card">
-            <div class="service-icon">&lt;/&gt;</div>
-            <span class="service-number">04 / SERVICE</span>
+            <div class="service-icon-wrap">
+                <span class="service-icon">&lt;/&gt;</span>
+            </div>
             <h3>Development Solutions</h3>
-            <p>
-                Custom Telegram bots, websites, API
-                integrations and automation solutions.
-            </p>
-            <span class="service-link">Explore Service ↗</span>
+            <p>Custom bots, websites &amp; automation tools.</p>
+            <span class="service-link">Learn More →</span>
         </a>
 
     </div>
 </section>
 
 
-<!-- ABOUT SECTION -->
+<!-- ================= WHY CHOOSE ================= -->
 <section class="section about-section" id="about">
 
     <div class="about-content">
-        <span class="eyebrow">ABOUT OUR BRAND</span>
-
-        <h2>
-            Why Choose <span class="gradient-text">PROXY?</span>
-        </h2>
-
+        <span class="eyebrow">WHY CHOOSE PROXY</span>
+        <h2>Professional. <span class="gradient-text">Reliable.</span> Ahead.</h2>
         <p>
-            PROXY is a digital services brand focused on
-            professional social media assistance and
-            customized technology solutions.
+            We are more than just a service provider —
+            we are your partner in the digital world.
         </p>
 
-        <p>
-            We emphasize transparent communication,
-            platform-specific processes and a professional
-            approach to every inquiry.
-        </p>
+        <div class="about-features-grid">
+            <div class="feature-pill">
+                <span class="fp-icon">⏱</span>
+                <div>
+                    <strong>Fast Turnaround</strong>
+                    <small>0–72 Hours</small>
+                </div>
+            </div>
+            <div class="feature-pill">
+                <span class="fp-icon">🛡</span>
+                <div>
+                    <strong>Expert Support</strong>
+                    <small>24/7</small>
+                </div>
+            </div>
+            <div class="feature-pill">
+                <span class="fp-icon">🔒</span>
+                <div>
+                    <strong>Secure &amp; Confidential</strong>
+                    <small>Privacy First</small>
+                </div>
+            </div>
+            <div class="feature-pill">
+                <span class="fp-icon">💰</span>
+                <div>
+                    <strong>Competitive Pricing</strong>
+                    <small>Best Value</small>
+                </div>
+            </div>
+        </div>
 
-        <a href="about.php" class="text-link">
-            Discover More About Us ↗
+        <a href="about.php" class="btn btn-secondary" style="margin-top:28px;">
+            About Us →
         </a>
     </div>
 
-    <div class="about-features">
-        <div class="feature-item">
-            <span>01</span>
-            <div>
-                <h3>Professional Approach</h3>
-                <p>Clear communication and organized service handling.</p>
+    <div class="about-visual">
+        <div class="desk-scene">
+            <div class="desk-screen">
+                <div class="screen-header">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="screen-body">
+                    <div class="code-line"></div>
+                    <div class="code-line short"></div>
+                    <div class="code-line"></div>
+                    <div class="code-line mid"></div>
+                    <div class="code-glow">R</div>
+                </div>
             </div>
-        </div>
-
-        <div class="feature-item">
-            <span>02</span>
-            <div>
-                <h3>Customized Solutions</h3>
-                <p>Services tailored to individual requirements.</p>
-            </div>
-        </div>
-
-        <div class="feature-item">
-            <span>03</span>
-            <div>
-                <h3>Global Accessibility</h3>
-                <p>International inquiries and digital support.</p>
-            </div>
+            <div class="desk-glow"></div>
         </div>
     </div>
 
 </section>
 
 
-<!-- PLATFORMS SECTION -->
+<!-- ================= PLATFORMS ================= -->
 <section class="section platforms-section" id="platforms">
 
-    <div class="section-heading">
-        <span class="eyebrow">OUR COVERAGE</span>
-        <h2>Supported <span class="gradient-text">Platforms</span></h2>
-        <p>Explore the platforms covered by our service categories.</p>
-    </div>
-
-    <div class="platform-list">
-        <?php
-        $platforms = [
-            'Instagram', 'Facebook', 'X / Twitter',
-            'TikTok', 'YouTube', 'Telegram',
-            'Discord', 'WhatsApp', 'Snapchat',
-            'Reddit', 'Google Reviews', 'Gmail'
-        ];
-
-        foreach ($platforms as $platform):
-        ?>
-            <div class="platform-item">
-                <span class="platform-dot"></span>
-                <?= htmlspecialchars($platform, ENT_QUOTES, 'UTF-8') ?>
+    <div class="platforms-box">
+        <div class="platforms-left">
+            <span class="eyebrow">SUPPORTED PLATFORMS</span>
+            <h3>Assistance for all major platforms.</h3>
+            <div class="platform-icons">
+                <span class="p-icon" title="Instagram">IG</span>
+                <span class="p-icon" title="X / Twitter">𝕏</span>
+                <span class="p-icon" title="TikTok">♪</span>
+                <span class="p-icon" title="YouTube">▶</span>
+                <span class="p-icon" title="Telegram">✈</span>
+                <span class="p-icon" title="Discord">💬</span>
+                <span class="p-icon" title="WhatsApp">WA</span>
+                <span class="p-icon" title="Snapchat">👻</span>
+                <span class="p-icon more">+ More</span>
             </div>
-        <?php endforeach; ?>
-    </div>
-
-    <p class="platform-note">
-        Availability depends on the selected service and
-        the respective platform's policies.
-    </p>
-
-</section>
-
-
-<!-- PAYMENT SECTION -->
-<section class="section payment-section" id="payments">
-
-    <div class="payment-box">
-        <div>
-            <span class="eyebrow">GLOBAL PAYMENTS</span>
-            <h2>Flexible <span class="gradient-text">Payment Options</span></h2>
-            <p>
-                International payment arrangements available
-                depending on service and transaction requirements.
-            </p>
         </div>
 
-        <div class="payment-options">
-            <div class="payment-item">
-                <span>₿</span>
-                <p>Cryptocurrency</p>
-            </div>
-
-            <div class="payment-item">
-                <span>$</span>
-                <p>USD</p>
-            </div>
-
-            <div class="payment-item">
-                <span>₹</span>
-                <p>INR</p>
+        <div class="platforms-right">
+            <span class="eyebrow">PAYMENT METHODS</span>
+            <h3>Flexible and secure payment options.</h3>
+            <div class="payment-icons">
+                <span class="pay-icon">₿</span>
+                <span class="pay-icon">Ξ</span>
+                <span class="pay-icon">₮</span>
+                <span class="pay-icon">PayPal</span>
+                <span class="pay-icon">Stripe</span>
+                <span class="pay-icon more">+ More</span>
             </div>
         </div>
     </div>
@@ -253,25 +246,59 @@ include __DIR__ . '/includes/header.php';
 </section>
 
 
-<!-- CONTACT SECTION -->
+<!-- ================= TRUST + TESTIMONIALS ================= -->
+<section class="section trust-section">
+
+    <div class="trust-grid">
+        <div class="trust-card">
+            <span class="eyebrow">TRUSTED BY THOUSANDS</span>
+            <h3>Join a growing community of satisfied clients.</h3>
+            <div class="rating-row">
+                <div class="avatars">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="rating">
+                    <span class="stars">★★★★★</span>
+                    <strong>4.9/5</strong>
+                    <small>Client Satisfaction</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <span class="eyebrow">CLIENT TESTIMONIALS</span>
+            <blockquote>
+                “PROXY is the most professional service I’ve used.
+                Super fast, secure and reliable. Highly recommended!”
+            </blockquote>
+            <div class="testimonial-author">
+                <span class="author-avatar"></span>
+                <div>
+                    <strong>Trusted Client</strong>
+                    <small>Verified User</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
 <section class="section contact-section" id="contact">
 
-    <span class="eyebrow">LET'S CONNECT</span>
-
-    <h2>
-        Have a Project in <span class="gradient-text">Mind?</span>
-    </h2>
-
+    <span class="eyebrow">LET’S CONNECT</span>
+    <h2>Ready to get <span class="gradient-text">started?</span></h2>
     <p>
         Get in touch with PROXY to discuss your requirements
         and explore suitable solutions.
     </p>
 
     <a href="https://t.me/revulet"
-       class="btn btn-primary"
+       class="btn btn-primary btn-lg"
        target="_blank"
        rel="noopener noreferrer">
-        Contact on Telegram ↗
+        <span class="btn-icon">✈</span> Contact on Telegram
     </a>
 
     <div class="contact-handle">
