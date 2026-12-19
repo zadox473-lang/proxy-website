@@ -53,6 +53,7 @@ $current_page = basename($_SERVER['PHP_SELF'] ?? 'index.php');
             <a href="/index.php#services">Services</a>
             <a href="/index.php#platforms">Platforms</a>
             <a href="/index.php#payments">Payments</a>
+            <a href="/products.php">Products</a>
 
             <a href="/contact.php" class="nav-contact">
                 Contact Us <span>↗</span>
