@@ -3,11 +3,7 @@
 
         <div class="footer-brand">
             <a href="/index.php" class="logo">
-                <span class="logo-mark">R</span>
-                <span class="logo-text">
-                    <strong>PROXY</strong>
-                    <small>Digital Services Hub</small>
-                </span>
+                PROXY<span>.</span>
             </a>
 
             <p>
@@ -29,7 +25,6 @@
             <h3>Quick Links</h3>
             <a href="/index.php">Home</a>
             <a href="/about.php">About Us</a>
-            <a href="/index.php#services">Services</a>
             <a href="/contact.php">Contact</a>
         </div>
 
@@ -45,8 +40,12 @@
 
     <div class="footer-bottom">
         <div class="container">
-            <p>&copy; <?= date('Y') ?> PROXY. All rights reserved.</p>
-            <p>All services are subject to applicable platform policies.</p>
+            <p>
+                &copy; <?= date('Y') ?> PROXY. All rights reserved.
+            </p>
+            <p>
+                All services are subject to applicable platform policies.
+            </p>
         </div>
     </div>
 </footer>
