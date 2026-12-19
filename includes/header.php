@@ -98,11 +98,12 @@ $asset_v = '20261219';
                    class="<?= $current_page === 'contact.php' ? 'active' : '' ?>">Contact</a>
             </div>
 
-            <a href="https://t.me/revulet"
+<a href="https://t.me/revulet"
                target="_blank"
                rel="noopener noreferrer"
-               class="nav-contact">
-                <?= proxy_icon('telegram', 'ico') ?> @revulet
+               class="nav-contact"
+               aria-label="Contact on Telegram @revulet">
+                <?= proxy_icon('telegram', 'ico') ?><span class="nav-contact-text">@revulet</span>
             </a>
         </nav>
 
