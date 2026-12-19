@@ -3,3 +3,5 @@
 !.env.example
 *.log
 .DS_Store
+config/database.php
+test-db.php
