@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
 ========================================== */
 
 (() => {
-    const hero = document.querySelector('.hero');
+    const hero = document.querySelector('.px-hero, .hero');
 
     if (!hero || hero.querySelector('.proxy-particles')) return;
 
@@ -92,5 +92,70 @@ document.addEventListener("DOMContentLoaded", () => {
         particle.style.animationDelay = delay + 's';
 
         container.appendChild(particle);
+    }
+})();
+
+/* ==========================================
+   PROXY — PREMIUM INTERACTIONS
+========================================== */
+
+(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    if (revealEls.length) {
+        if ('IntersectionObserver' in window && !reduce) {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+            revealEls.forEach((el, i) => {
+                el.style.transitionDelay = (i % 4) * 70 + 'ms';
+                io.observe(el);
+            });
+        } else {
+            revealEls.forEach((el) => el.classList.add('in'));
+        }
+    }
+
+    // 2. Cursor-follow glow on cards
+    const glowSel = '[data-glow], .px-card, .px-panel, .about-service-card, .approach-item, ' +
+        '.platform-card, .process-card, .process-item, .payment-card, .product-card';
+    document.querySelectorAll(glowSel).forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+        card.addEventListener('pointerleave', () => {
+            card.style.removeProperty('--mx');
+            card.style.removeProperty('--my');
+        });
+    });
+
+    // 3. Testimonial slider (arrows hide automatically if only one quote)
+    const wrap = document.getElementById('quoteWrap');
+    if (wrap) {
+        const quotes = wrap.querySelectorAll('.px-quote');
+        let index = 0;
+
+        if (quotes.length < 2) {
+            wrap.classList.add('single');
+        } else {
+            const show = (n) => {
+                index = (n + quotes.length) % quotes.length;
+                quotes.forEach((q, i) => q.classList.toggle('is-active', i === index));
+            };
+            wrap.querySelectorAll('.px-q-nav').forEach((btn) => {
+                btn.addEventListener('click', () => show(index + Number(btn.dataset.dir)));
+            });
+            if (!reduce) setInterval(() => show(index + 1), 7000);
+        }
     }
 })();
