@@ -1557,3 +1557,195 @@ button {
     background:
         radial-gradient(ellipse at center, rgba(255, 35, 35, .13), transparent 70%);
 }
+
+/* =========================================
+   PROXY — PREMIUM VISUAL EFFECTS V1
+========================================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 75% 25%, rgba(255, 0, 45, .13), transparent 40%),
+        radial-gradient(ellipse at 15% 85%, rgba(130, 0, 20, .10), transparent 45%);
+}
+
+/* Animated ember particles */
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, rgba(255,75,90,.9) 50%, transparent 100%),
+        radial-gradient(3px 3px at 25% 75%, rgba(255,35,55,.7) 50%, transparent 100%),
+        radial-gradient(2px 2px at 48% 35%, rgba(255,100,80,.8) 50%, transparent 100%),
+        radial-gradient(3px 3px at 70% 80%, rgba(255,30,50,.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 85% 15%, rgba(255,90,70,.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 92% 55%, rgba(255,35,55,.8) 50%, transparent 100%);
+    background-size: 420px 420px;
+    opacity: .65;
+    animation: proxyEmbers 18s linear infinite;
+}
+
+.hero::after {
+    background-size: 310px 350px;
+    opacity: .35;
+    animation: proxyEmbers 25s linear infinite reverse;
+}
+
+@keyframes proxyEmbers {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(-25px, -45px, 0);
+    }
+    100% {
+        transform: translate3d(0, -90px, 0);
+    }
+}
+
+/* Hero ambient glow */
+.hero-glow {
+    filter: blur(75px);
+    opacity: .75;
+    animation: proxyGlow 7s ease-in-out infinite alternate;
+}
+
+@keyframes proxyGlow {
+    from {
+        transform: scale(.9);
+        opacity: .45;
+    }
+    to {
+        transform: scale(1.15);
+        opacity: .85;
+    }
+}
+
+/* Premium service cards */
+.service-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.08);
+    background: linear-gradient(145deg, #151515, #090909);
+    transition: transform .35s ease, border-color .35s ease,
+                box-shadow .35s ease;
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at 50% 0%,
+        rgba(255,35,65,.17),
+        transparent 65%
+    );
+    opacity: 0;
+    transition: opacity .4s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255,45,70,.65);
+    box-shadow:
+        0 15px 45px rgba(0,0,0,.45),
+        0 0 25px rgba(255,25,55,.12);
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+/* Glassmorphism visual card */
+.visual-card {
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: linear-gradient(
+        145deg,
+        rgba(35,35,35,.82),
+        rgba(12,12,12,.94)
+    );
+    border: 1px solid rgba(255,70,90,.25);
+    box-shadow:
+        0 20px 70px rgba(0,0,0,.5),
+        0 0 35px rgba(255,25,55,.12),
+        inset 0 1px 0 rgba(255,255,255,.08);
+    animation: proxyFloat 6s ease-in-out infinite;
+}
+
+@keyframes proxyFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Premium glowing buttons */
+.btn-primary {
+    box-shadow: 0 0 18px rgba(255,25,55,.18);
+    transition: transform .3s ease, box-shadow .3s ease,
+                background .3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 0 15px rgba(255,35,65,.5),
+        0 0 40px rgba(255,20,50,.22);
+}
+
+/* Glowing service icons */
+.service-icon {
+    transition: transform .3s ease, text-shadow .3s ease;
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.12);
+    text-shadow: 0 0 18px rgba(255,40,70,.8);
+}
+
+/* Premium section headings */
+.gradient-text {
+    text-shadow: 0 0 25px rgba(255,20,60,.13);
+}
+
+/* Subtle platform glow */
+.platform-item {
+    transition: border-color .3s ease, background .3s ease,
+                transform .3s ease, box-shadow .3s ease;
+}
+
+.platform-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,50,75,.5);
+    background: rgba(255,30,55,.06);
+    box-shadow: 0 0 22px rgba(255,20,50,.08);
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .hero::after,
+    .hero-glow,
+    .visual-card {
+        animation: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
