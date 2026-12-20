@@ -159,3 +159,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 })();
+
+/* Keep the active nav link visible in the scrollable mobile nav */
+(() => {
+    const active = document.querySelector('.nav-pill > a.active, .nav-drop.is-active');
+    const pill = document.querySelector('.nav-pill');
+    if (active && pill && pill.scrollWidth > pill.clientWidth) {
+        pill.scrollLeft = active.offsetLeft - 16;
+    }
+})();
