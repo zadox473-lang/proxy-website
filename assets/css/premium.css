@@ -1351,3 +1351,78 @@ a.px-foot-item:hover > span { background: var(--px-red); box-shadow: 0 0 26px va
     }
     .nav-contact-text { display: inline; }
 }
+/* =====================================================
+   HEADER v2.3 — nav always visible on phones
+   (logo + telegram on row 1, scrollable links on row 2)
+===================================================== */
+
+@media (max-width: 1080px) {
+    .site-header .navbar {
+        flex-wrap: wrap;
+        align-items: center;
+        row-gap: 8px;
+        min-height: 0;
+        padding: 10px 12px 10px 16px;
+        border-radius: 30px;
+    }
+    .site-header .menu-toggle { display: none !important; }
+
+    /* let the children join the navbar's flex row */
+    .site-header .navbar .nav-links {
+        display: contents !important;
+    }
+
+    .site-header .navbar .logo { order: 1; }
+
+    .site-header .navbar .nav-contact {
+        order: 2;
+        margin-left: auto;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        gap: 0;
+        font-size: 18px;
+    }
+    .site-header .navbar .nav-contact-text { display: none; }
+
+    .site-header .navbar .nav-pill {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        margin: 0;
+        padding: 4px 0 0;
+        flex-direction: row;
+        align-items: center;
+        gap: 2px;
+        border: 0;
+        border-top: 1px solid rgba(255, 60, 90, .22);
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .site-header .navbar .nav-pill::-webkit-scrollbar { display: none; }
+
+    .site-header .navbar .nav-pill > a,
+    .site-header .navbar .nav-drop-trigger {
+        flex: none;
+        white-space: nowrap;
+        padding: 9px 14px;
+        font-size: 13px;
+        border-bottom: 0;
+        border-radius: 999px;
+    }
+    .site-header .navbar .nav-drop { flex: none; }
+    .site-header .navbar .nav-drop-menu,
+    .site-header .navbar .chev { display: none; }
+}
+
+@media (max-width: 600px) {
+    .site-header { padding: 8px 10px; }
+    .site-header .navbar { padding: 8px 10px 8px 14px; border-radius: 26px; }
+    .logo-mark { width: 38px; height: 38px; }
+    .logo-text b { font-size: 21px; }
+}
