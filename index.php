@@ -56,63 +56,22 @@ include __DIR__ . '/includes/header.php';
             </div>
         </div>
 
-        <!-- Hero artwork: globe + shield + orbiting platforms -->
-        <div class="px-art reveal" aria-hidden="true">
+        <!-- Hero artwork: photo + orbiting platforms -->
+        <div class="px-art px-art3 reveal" aria-hidden="true">
             <div class="px-art-aura"></div>
-
-            <svg class="px-globe" viewBox="0 0 400 400">
-                <defs>
-                    <radialGradient id="gbFill" cx="35%" cy="30%" r="75%">
-                        <stop offset="0" stop-color="#ff4d68" stop-opacity=".35"/>
-                        <stop offset=".55" stop-color="#7a0016" stop-opacity=".25"/>
-                        <stop offset="1" stop-color="#1a0006" stop-opacity=".1"/>
-                    </radialGradient>
-                </defs>
-                <circle cx="200" cy="200" r="190" fill="url(#gbFill)" stroke="#ff2a4a" stroke-opacity=".55" stroke-width="1.5"/>
-                <g fill="none" stroke="#ff3355" stroke-opacity=".35" stroke-width="1">
-                    <ellipse cx="200" cy="200" rx="190" ry="60"/>
-                    <ellipse cx="200" cy="200" rx="190" ry="120"/>
-                    <ellipse cx="200" cy="200" rx="60" ry="190"/>
-                    <ellipse cx="200" cy="200" rx="120" ry="190"/>
-                    <line x1="200" y1="10" x2="200" y2="390"/>
-                    <line x1="10" y1="200" x2="390" y2="200"/>
-                </g>
-                <g fill="#ff4d68">
-                    <circle cx="120" cy="120" r="2.500"/><circle cx="290" cy="150" r="2.500"/>
-                    <circle cx="260" cy="290" r="2.500"/><circle cx="90" cy="250" r="2.500"/>
-                    <circle cx="200" cy="70" r="2"/><circle cx="330" cy="230" r="2"/>
-                </g>
-            </svg>
-
-            <div class="px-ring px-ring-a"></div>
-            <div class="px-ring px-ring-b"></div>
-
-            <svg class="px-shield" viewBox="0 0 220 260">
-                <defs>
-                    <linearGradient id="shA" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stop-color="#ff5d75"/>
-                        <stop offset="1" stop-color="#b1001f"/>
-                    </linearGradient>
-                    <linearGradient id="shB" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stop-color="#3a0610"/>
-                        <stop offset="1" stop-color="#120206"/>
-                    </linearGradient>
-                </defs>
-                <path d="M110 8 204 44v82c0 62-40 104-94 126C56 230 16 188 16 126V44z"
-                      fill="url(#shA)"/>
-                <path d="M110 24 190 54v72c0 52-33 88-80 107-47-19-80-55-80-107V54z"
-                      fill="url(#shB)" stroke="#ff4d68" stroke-opacity=".7" stroke-width="2"/>
-                <rect x="100" y="76" width="20" height="78" rx="9" fill="#ff3355"/>
-                <circle cx="110" cy="182" r="11" fill="#ff3355"/>
-            </svg>
-
-            <span class="px-badge b-ig"><?= proxy_icon('instagram', 'ico') ?></span>
-            <span class="px-badge b-yt"><?= proxy_icon('youtube', 'ico') ?></span>
-            <span class="px-badge b-tt"><?= proxy_icon('tiktok', 'ico') ?></span>
-            <span class="px-badge b-x"><?= proxy_icon('x', 'ico') ?></span>
-            <span class="px-badge b-tg"><?= proxy_icon('telegram', 'ico') ?></span>
-            <span class="px-badge b-tg2"><?= proxy_icon('telegram', 'ico') ?></span>
-            <span class="px-badge b-dc"><?= proxy_icon('discord', 'ico') ?></span>
+            <img class="px-bg3" src="/assets/img/proxy-globe.jpg?v=1" alt="" width="1600" height="900" fetchpriority="high">
+            <div class="px-ring3"></div>
+            <img class="px-person" src="/assets/img/proxy-hooded.webp?v=1" alt="" width="875" height="900">
+            <div class="px-orbit3d">
+                <span class="px-s3"><i class="px-s3-in t-ig"><?= proxy_icon('instagram', 'ico') ?></i></span>
+                <span class="px-s3"><i class="px-s3-in t-yt"><?= proxy_icon('youtube', 'ico') ?></i></span>
+                <span class="px-s3"><i class="px-s3-in t-tt"><?= proxy_icon('tiktok', 'ico') ?></i></span>
+                <span class="px-s3"><i class="px-s3-in t-x"><?= proxy_icon('x', 'ico') ?></i></span>
+                <span class="px-s3"><i class="px-s3-in t-tg"><?= proxy_icon('telegram', 'ico') ?></i></span>
+                <span class="px-s3"><i class="px-s3-in t-dc"><?= proxy_icon('discord', 'ico') ?></i></span>
+                <span class="px-s3"><i class="px-s3-in t-wa"><?= proxy_icon('whatsapp', 'ico') ?></i></span>
+                <span class="px-s3"><i class="px-s3-in t-sc"><?= proxy_icon('snapchat', 'ico') ?></i></span>
+            </div>
         </div>
 
     </div>
@@ -206,91 +165,7 @@ include __DIR__ . '/includes/header.php';
 
         <!-- Desk-setup artwork -->
         <div class="px-setup reveal" aria-hidden="true">
-            <svg viewBox="0 0 640 380" class="px-setup-svg">
-                <defs>
-                    <filter id="glowF" x="-30%" y="-30%" width="160%" height="160%">
-                        <feGaussianBlur stdDeviation="6" result="b"/>
-                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                    </filter>
-                    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stop-color="#1b0a10"/>
-                        <stop offset="1" stop-color="#07030a"/>
-                    </linearGradient>
-                    <radialGradient id="floorG" cx="50%" cy="50%" r="50%">
-                        <stop offset="0" stop-color="#ff1f44" stop-opacity=".55"/>
-                        <stop offset="1" stop-color="#ff1f44" stop-opacity="0"/>
-                    </radialGradient>
-                </defs>
-
-                <ellipse cx="320" cy="335" rx="300" ry="38" fill="url(#floorG)"/>
-
-                <!-- left monitor -->
-                <g transform="translate(40 60) skewY(6)">
-                    <rect width="170" height="150" rx="8" fill="url(#scr)" stroke="#ff3355" stroke-opacity=".7" stroke-width="2"/>
-                    <g fill="#ff3355" fill-opacity=".55">
-                        <rect x="14" y="16" width="60" height="6" rx="3"/>
-                        <rect x="14" y="34" width="110" height="4" rx="2" fill-opacity=".3"/>
-                        <rect x="14" y="46" width="90" height="4" rx="2" fill-opacity=".3"/>
-                        <rect x="14" y="58" width="120" height="4" rx="2" fill-opacity=".3"/>
-                        <rect x="14" y="78" width="40" height="50" rx="4" fill-opacity=".25"/>
-                        <rect x="62" y="96" width="40" height="32" rx="4" fill-opacity=".35"/>
-                        <rect x="110" y="86" width="40" height="42" rx="4" fill-opacity=".5"/>
-                    </g>
-                </g>
-
-                <!-- right monitor -->
-                <g transform="translate(430 50) skewY(-6)">
-                    <rect width="170" height="160" rx="8" fill="url(#scr)" stroke="#ff3355" stroke-opacity=".7" stroke-width="2"/>
-                    <g fill="#ff3355" fill-opacity=".5">
-                        <circle cx="30" cy="30" r="12" fill-opacity=".35"/>
-                        <rect x="52" y="22" width="80" height="6" rx="3"/>
-                        <rect x="52" y="34" width="50" height="4" rx="2" fill-opacity=".3"/>
-                        <rect x="14" y="62" width="142" height="4" rx="2" fill-opacity=".3"/>
-                        <rect x="14" y="74" width="120" height="4" rx="2" fill-opacity=".3"/>
-                        <rect x="14" y="98" width="142" height="40" rx="5" fill-opacity=".2"/>
-                        <polyline points="20,130 50,114 78,122 108,104 148,110" fill="none" stroke="#ff4d68" stroke-width="2.500"/>
-                    </g>
-                </g>
-
-                <!-- centre monitor -->
-                <g filter="url(#glowF)">
-                    <rect x="215" y="28" width="210" height="170" rx="10" fill="url(#scr)" stroke="#ff2a4a" stroke-width="3"/>
-                </g>
-                <path d="M300 168 316 70h42c18 0 29 10 26 25-2 12-10 20-22 22l20 51h-26l-16-45h-10l-8 45z"
-                      fill="#ff2a4a" filter="url(#glowF)" opacity=".95"/>
-                <path d="M328 90h20c8 0 12 3 11 9-1 6-5 9-12 9h-21z" fill="#12040a"/>
-                <rect x="302" y="198" width="36" height="42" fill="#190810"/>
-                <rect x="268" y="238" width="104" height="9" rx="4" fill="#2a0c14" stroke="#ff3355" stroke-opacity=".6"/>
-
-                <!-- keyboard -->
-                <g transform="translate(180 268)">
-                    <rect width="280" height="34" rx="6" fill="#12060a" stroke="#ff3355" stroke-opacity=".7" stroke-width="1.500"/>
-                    <g fill="#ff3355" fill-opacity=".55">
-                        <rect x="10" y="7" width="22" height="7" rx="2"/><rect x="36" y="7" width="22" height="7" rx="2"/>
-                        <rect x="62" y="7" width="22" height="7" rx="2"/><rect x="88" y="7" width="22" height="7" rx="2"/>
-                        <rect x="114" y="7" width="22" height="7" rx="2"/><rect x="140" y="7" width="22" height="7" rx="2"/>
-                        <rect x="166" y="7" width="22" height="7" rx="2"/><rect x="192" y="7" width="22" height="7" rx="2"/>
-                        <rect x="218" y="7" width="22" height="7" rx="2"/><rect x="244" y="7" width="26" height="7" rx="2"/>
-                        <rect x="10" y="19" width="34" height="7" rx="2"/><rect x="50" y="19" width="170" height="7" rx="2"/>
-                        <rect x="226" y="19" width="44" height="7" rx="2"/>
-                    </g>
-                </g>
-
-                <!-- headphones -->
-                <g transform="translate(535 262)" filter="url(#glowF)">
-                    <path d="M4 38C4 14 18 2 36 2s32 12 32 36" fill="none" stroke="#ff3355" stroke-width="5" stroke-linecap="round"/>
-                    <rect x="0" y="34" width="14" height="26" rx="6" fill="#1a0810" stroke="#ff3355" stroke-width="2"/>
-                    <rect x="58" y="34" width="14" height="26" rx="6" fill="#1a0810" stroke="#ff3355" stroke-width="2"/>
-                </g>
-
-                <!-- speaker left -->
-                <g transform="translate(70 252)">
-                    <rect width="62" height="80" rx="8" fill="#12060a" stroke="#ff3355" stroke-opacity=".6" stroke-width="1.500"/>
-                    <circle cx="31" cy="30" r="14" fill="none" stroke="#ff3355" stroke-opacity=".8" stroke-width="2"/>
-                    <circle cx="31" cy="30" r="5" fill="#ff3355" fill-opacity=".7"/>
-                    <circle cx="31" cy="60" r="9" fill="none" stroke="#ff3355" stroke-opacity=".6" stroke-width="2"/>
-                </g>
-            </svg>
+            <img class="px-desk-img" src="/assets/img/proxy-desk.jpg?v=1" alt="" width="1500" height="635" loading="lazy">
         </div>
 
     </div>

@@ -4,7 +4,7 @@ require_once __DIR__ . '/icons.php';
 $page_title = $page_title ?? 'PROXY | Digital Solutions';
 $current_page = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 $in_services = strpos($_SERVER['PHP_SELF'] ?? '', '/services/') !== false;
-$asset_v = '20261219';
+$asset_v = '20261229';
 ?>
 <!DOCTYPE html>
 <html lang="en">

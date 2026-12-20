@@ -162,9 +162,76 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* Keep the active nav link visible in the scrollable mobile nav */
 (() => {
-    const active = document.querySelector('.nav-pill > a.active, .nav-drop.is-active');
     const pill = document.querySelector('.nav-pill');
-    if (active && pill && pill.scrollWidth > pill.clientWidth) {
-        pill.scrollLeft = active.offsetLeft - 16;
+    const active = document.querySelector('.nav-pill > a.active');
+    if (!pill || !active || pill.scrollWidth <= pill.clientWidth) return;
+    const p = pill.getBoundingClientRect();
+    const a = active.getBoundingClientRect();
+    if (a.left < p.left || a.right > p.right) {
+        pill.scrollLeft += a.left - p.left - 12;
     }
+})();
+
+/* ==========================================
+   HERO — icons orbit around the hooded person
+   (front half passes in front, back half behind)
+========================================== */
+(() => {
+    const orbit = document.querySelector('.px-orbit3d');
+    if (!orbit) return;
+
+    const sats = Array.from(orbit.querySelectorAll('.px-s3'));
+    const n = sats.length;
+    if (!n) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const CX = 50, CY = 56;        // centre of the orbit (% of the art box)
+    const RX = 46, RY = 15;        // horizontal / vertical radius
+    const TILT = -8 * Math.PI / 180;
+    const SPEED = (Math.PI * 2) / 30000; // one full turn every 30s
+
+    let t = 0;
+    let last = performance.now();
+    let visible = true;
+
+    const place = () => {
+        const cosT = Math.cos(TILT), sinT = Math.sin(TILT);
+
+        sats.forEach((el, i) => {
+            const a = t + (i * Math.PI * 2) / n;
+            const px = RX * Math.cos(a);
+            const py = RY * Math.sin(a);          // py > 0 => front side
+
+            const x = CX + px * cosT - py * sinT;
+            const y = CY + px * sinT + py * cosT;
+            const depth = (Math.sin(a) + 1) / 2;  // 0 = back, 1 = front
+
+            el.style.left = x + '%';
+            el.style.top = y + '%';
+            el.style.transform = 'translate(-50%, -50%) scale(' + (0.72 + 0.38 * depth).toFixed(3) + ')';
+            el.style.opacity = (0.55 + 0.45 * depth).toFixed(3);
+            el.style.zIndex = Math.sin(a) > 0 ? 4 : 2;
+        });
+    };
+
+    place();
+    if (reduce) return;
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+            visible = entries[0].isIntersecting;
+        }).observe(orbit);
+    }
+
+    const tick = (now) => {
+        const dt = now - last;
+        last = now;
+        if (visible) {
+            t += dt * SPEED;
+            place();
+        }
+        requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
 })();

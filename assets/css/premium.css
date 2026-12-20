@@ -1426,3 +1426,428 @@ a.px-foot-item:hover > span { background: var(--px-red); box-shadow: 0 0 26px va
     .logo-mark { width: 38px; height: 38px; }
     .logo-text b { font-size: 21px; }
 }
+
+/* FINAL MOBILE NAV FIX */
+@media screen and (max-width: 1080px) {
+    .site-header .navbar {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    .site-header .menu-toggle {
+        display: none !important;
+    }
+
+    .site-header .navbar .nav-links {
+        display: contents !important;
+        position: static !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .site-header .navbar .logo {
+        order: 1 !important;
+    }
+
+    .site-header .navbar .nav-contact {
+        order: 2 !important;
+        margin-left: auto !important;
+        width: 42px !important;
+        height: 42px !important;
+        padding: 0 !important;
+    }
+
+    .site-header .navbar .nav-contact-text {
+        display: none !important;
+    }
+
+    .site-header .navbar .nav-pill {
+        order: 3 !important;
+        display: flex !important;
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        white-space: nowrap !important;
+        flex-direction: row !important;
+        justify-content: flex-start !important;
+        scrollbar-width: none !important;
+        padding: 7px 0 0 !important;
+        border-top: 1px solid rgba(255,60,90,.22) !important;
+    }
+
+    .site-header .navbar .nav-pill::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .site-header .navbar .nav-pill a {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+        font-size: 12px !important;
+        padding: 9px 11px !important;
+    }
+
+    .site-header .navbar .nav-drop-menu,
+    .site-header .navbar .chev {
+        display: none !important;
+    }
+}
+
+/* LOGO — INLINE BRANDING */
+.site-header .logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+.site-header .logo-text {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 9px !important;
+}
+
+.site-header .logo-text b {
+    white-space: nowrap !important;
+}
+
+.site-header .logo-text small {
+    display: inline-block !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    font-size: 10px !important;
+    letter-spacing: .2px !important;
+}
+
+/* HEADER ONE-ROW FIX: links on the same line as logo */
+@media screen and (max-width: 1080px) {
+    .site-header .navbar {
+        flex-wrap: nowrap !important;
+        gap: 10px !important;
+        padding: 8px 10px 8px 14px !important;
+    }
+    .site-header .navbar .logo { order: 1 !important; flex: none !important; }
+
+    .site-header .navbar .nav-pill {
+        order: 2 !important;
+        flex: 1 1 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-top: 0 !important;
+        justify-content: flex-start !important;
+        -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent) !important;
+                mask-image: linear-gradient(90deg, #000 88%, transparent) !important;
+    }
+    .site-header .navbar .nav-pill a { padding: 9px 10px !important; }
+
+    .site-header .navbar .nav-contact { order: 3 !important; margin-left: 0 !important; flex: none !important; }
+
+    .site-header .logo-text small { display: none !important; }
+    .site-header .nav-ico { display: none !important; }
+}
+
+/* TAGLINE BACK UNDER PROXY */
+@media screen and (max-width: 1080px) {
+    .site-header .logo-text small {
+        display: block !important;
+        margin-top: 2px;
+        font-size: 8px;
+        letter-spacing: .2px;
+        white-space: nowrap;
+    }
+    .site-header .logo-text b { font-size: 20px; }
+}
+
+/* NAV LINKS: little more space from logo */
+@media screen and (max-width: 1080px) {
+    .site-header .navbar .nav-pill {
+        margin-left: 78px !important;
+    }
+}
+
+/* =====================================================
+   PHOTO ART v3 — hero photo with orbiting icons,
+   desk photo blended into the background
+===================================================== */
+
+/* ---- hero ---- */
+.px-art { container-type: inline-size; }
+
+.px-hero-img {
+    position: absolute;
+    inset: 5%;
+    width: 90%;
+    height: 90%;
+    object-fit: cover;
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 56%, transparent 72%);
+            mask-image: radial-gradient(circle at 50% 50%, #000 56%, transparent 72%);
+    filter: saturate(1.1) contrast(1.05);
+    animation: pxFloat 8s ease-in-out infinite;
+}
+
+.px-track {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 86cqw; height: 86cqw;
+    margin: -43cqw 0 0 -43cqw;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 70, 100, .55);
+    box-shadow: 0 0 26px rgba(255, 31, 68, .55), inset 0 0 30px rgba(255, 31, 68, .25);
+    pointer-events: none;
+}
+.px-track::after {
+    content: "";
+    position: absolute;
+    inset: 7%;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 90, 115, .4);
+    animation: pxSpin 60s linear infinite reverse;
+}
+
+.px-orbit {
+    position: absolute;
+    inset: 0;
+    animation: pxSpin 48s linear infinite;
+}
+.px-sat {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 12cqw; height: 12cqw;
+    margin: -6cqw 0 0 -6cqw;
+    transform: rotate(var(--a)) translateX(43cqw) rotate(calc(var(--a) * -1));
+}
+.px-sat-in {
+    display: grid;
+    place-items: center;
+    width: 100%; height: 100%;
+    border-radius: 26%;
+    font-style: normal;
+    font-size: 6.4cqw;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .25);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .6), 0 0 22px rgba(255, 31, 68, .6), inset 0 1px 0 rgba(255, 255, 255, .35);
+    animation: pxSpinRev 48s linear infinite;
+}
+.px-sat-in.t-sc { color: #111; }
+@keyframes pxSpinRev { to { transform: rotate(-360deg); } }
+
+/* ---- desk photo ---- */
+.px-setup-svg { display: none; }
+.px-desk-img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 62%, transparent 100%);
+            mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 62%, transparent 100%);
+    filter: saturate(1.1);
+}
+
+/* =====================================================
+   MATCH ORIGINAL DESIGN v3.1
+   bigger hero photo, desk photo behind section,
+   4 cards in a row, tighter stats / icon tiles
+===================================================== */
+
+/* ---- hero photo: bigger, globe fully visible ---- */
+.px-hero-img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: radial-gradient(circle closest-side, #000 80%, transparent 100%);
+            mask-image: radial-gradient(circle closest-side, #000 80%, transparent 100%);
+}
+.px-track {
+    width: 78cqw; height: 78cqw;
+    margin: -39cqw 0 0 -39cqw;
+}
+.px-sat {
+    width: 11cqw; height: 11cqw;
+    margin: -5.5cqw 0 0 -5.5cqw;
+    transform: rotate(var(--a)) translateX(39cqw) rotate(calc(var(--a) * -1));
+}
+.px-sat-in { font-size: 5.6cqw; }
+
+/* ---- stats row stays on one line ---- */
+.px-stat { padding: 0 16px; gap: 10px; }
+.px-stat-ico { width: 32px; height: 32px; font-size: 22px; }
+.px-stat strong { font-size: 16px; }
+
+/* ---- desk photo behind the section, text on top ---- */
+.px-why { overflow: hidden; }
+.px-why-grid {
+    display: block !important;
+    position: relative;
+    min-height: 400px;
+}
+.px-why-copy { position: relative; z-index: 2; max-width: 500px; }
+.px-setup {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 68%;
+    max-width: none;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    z-index: 1;
+}
+.px-setup::before { inset: 10% 0; }
+.px-desk-img {
+    width: 100%;
+    -webkit-mask-image:
+        linear-gradient(90deg, transparent 0, #000 34%, #000 90%, transparent 100%),
+        linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-image:
+        linear-gradient(90deg, transparent 0, #000 34%, #000 90%, transparent 100%),
+        linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+            mask-composite: intersect;
+}
+@media (max-width: 900px) {
+    .px-why-grid { min-height: 0; }
+    .px-why-copy { max-width: none; }
+    .px-setup { position: relative; width: 100%; margin-top: 24px; }
+}
+
+/* ---- 4 cards in a row on tablets / wide phones ---- */
+@media (min-width: 901px) and (max-width: 1100px) {
+    .px-cards { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .px-card { padding: 22px 16px 20px; min-height: 250px; }
+    .px-card h3 { font-size: 17px; }
+    .px-card p { font-size: 13px; }
+    .px-card-ico { width: 46px; height: 46px; font-size: 24px; margin-bottom: 18px; }
+}
+
+/* ---- icon tiles fit in one row ---- */
+@media (min-width: 901px) and (max-width: 1240px) {
+    .px-panel { padding: 22px 22px 24px; }
+    .px-icons { gap: 8px; }
+    .px-tile { width: 36px; height: 36px; font-size: 18px; border-radius: 11px; }
+    .t-more { width: 40px; }
+    .p-st { width: 50px; }
+    .p-pp b, .p-btc, .p-usdt { font-size: 20px; }
+}
+
+/* =====================================================
+   HERO v4 — globe background, hooded person in front,
+   icons orbit around the person (3D depth)
+   + service cards back to 2x2 on tablets/phones
+===================================================== */
+
+.px-art3 { overflow: visible; }
+
+/* globe + rings photo, edges fade into the page */
+.px-bg3 {
+    position: absolute;
+    inset: -6%;
+    width: 112%;
+    height: 112%;
+    max-width: none;
+    object-fit: cover;
+    z-index: 0;
+    -webkit-mask-image: radial-gradient(circle closest-side, #000 74%, transparent 100%);
+            mask-image: radial-gradient(circle closest-side, #000 74%, transparent 100%);
+    filter: saturate(1.15) brightness(1.05);
+    animation: pxPulseSoft 7s ease-in-out infinite alternate;
+}
+@keyframes pxPulseSoft { from { opacity: .85; } to { opacity: 1; } }
+
+/* glowing orbit path (behind the person) */
+.px-ring3 {
+    position: absolute;
+    left: 50%; top: 56%;
+    width: 94cqw; height: 32cqw;
+    margin: -16cqw 0 0 -47cqw;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 80, 105, .6);
+    box-shadow: 0 0 24px rgba(255, 31, 68, .6), inset 0 0 24px rgba(255, 31, 68, .25);
+    transform: rotate(-8deg);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* hooded person (transparent PNG/WebP) */
+.px-person {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 0;
+    margin: 0 auto;
+    width: 68%;
+    height: auto;
+    z-index: 3;
+    filter: drop-shadow(0 0 16px rgba(255, 31, 68, .5));
+    animation: pxFloat 7s ease-in-out infinite;
+}
+
+/* orbiting icons (positions + depth set by main.js) */
+.px-orbit3d { position: absolute; inset: 0; pointer-events: none; }
+.px-s3 {
+    position: absolute;
+    left: 50%; top: 56%;
+    width: 11cqw; height: 11cqw;
+    z-index: 4;
+    transform: translate(-50%, -50%);
+    will-change: left, top, transform;
+}
+.px-s3-in {
+    display: grid;
+    place-items: center;
+    width: 100%; height: 100%;
+    border-radius: 26%;
+    font-style: normal;
+    font-size: 5.6cqw;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .25);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .6), 0 0 22px rgba(255, 31, 68, .65), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.px-s3-in.t-sc { color: #111; }
+
+/* ---- service cards: 2x2 on tablets / phones, 4 in a row on desktop ---- */
+@media (max-width: 1100px) {
+    .px-cards { grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .px-card { padding: 28px 26px 24px; min-height: 270px; }
+    .px-card h3 { font-size: 20px; }
+    .px-card p { font-size: 14px; max-width: none; }
+    .px-card-ico { width: 54px; height: 54px; font-size: 28px; margin-bottom: 22px; }
+}
+@media (max-width: 600px) {
+    .px-cards { grid-template-columns: 1fr; }
+    .px-card { min-height: 0; }
+}
+
+/* =====================================================
+   HERO v4.1 — globe photo spreads softly over the whole
+   right side of the hero (no visible box / edges)
+===================================================== */
+
+.px-bg3 {
+    inset: auto;
+    left: 50%;
+    top: 50%;
+    width: 190%;
+    height: auto;
+    max-width: none;
+    transform: translate(-51%, -50%);
+    -webkit-mask-image:
+        linear-gradient(90deg, transparent 0, #000 30%, #000 70%, transparent 100%),
+        linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-image:
+        linear-gradient(90deg, transparent 0, #000 30%, #000 70%, transparent 100%),
+        linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+            mask-composite: intersect;
+}
+
+@media (max-width: 900px) {
+    .px-bg3 { width: 210%; }
+}
+
+/* person fades softly at the bottom instead of a flat cut */
+.px-person {
+    -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+            mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+}
